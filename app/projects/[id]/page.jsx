@@ -78,8 +78,8 @@ const ProjectIDPage = async props => {
           src={image}
           alt={imageAlt ?? `Screenshot of ${name} project`}
           className="w-full h-auto mb-6 rounded-lg lg:shadow-lg"
-          width={1000}
-          height={1000}
+          width={project.imageWidth ?? 1000}
+          height={project.imageHeight ?? 1000}
         />
         {screenshots && (
           <div className="grid grid-cols-2 gap-4 mb-6">

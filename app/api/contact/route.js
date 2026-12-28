@@ -170,7 +170,12 @@ export const POST = async (request) => {
     return Response.json("Invalid submission", { status: 400 });
   }
 
-  // The form always sends an empty website. Silently discard automated posts.
+  // An older form may omit the field. Never claim delivery for a stale form.
+  if (typeof data.website !== "string") {
+    return Response.json("Refresh the form and try again", { status: 400 });
+  }
+
+  // Silently discard submissions that filled the honeypot.
   if (data.website !== "") {
     return Response.json("Email successful!");
   }
