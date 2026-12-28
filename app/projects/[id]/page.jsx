@@ -14,10 +14,9 @@ const ProjectIDPage = async props => {
   const {
     name,
     image,
-    category,
-    short_description,
+    imageAlt,
+    screenshots,
     long_description,
-    tools,
     link,
     github,
   } = project;
@@ -60,7 +59,7 @@ const ProjectIDPage = async props => {
             <Link href={link} target="_blank" rel="noopener noreferrer">
               <Button className="hover:scale-110 transition-all duration-200 text-white">
                 <ExternalLinkIcon className="w-6 h-6 mr-2" />
-                <h3 className="text-lg ">Visit Live Site</h3>
+                <h3 className="text-lg ">{project.linkLabel ?? "Visit Live Site"}</h3>
               </Button>
             </Link>
           )}
@@ -74,15 +73,29 @@ const ProjectIDPage = async props => {
           )}
         </div>
       </div>
-      {/* <div> */}
-      <Image
-        src={image}
-        alt={`Screenshot of ${name} project`}
-        className="xl:w-full sm:p-0 px-6 mx-auto mb-6 rounded-lg lg:shadow-lg"
-        width={1000}
-        height={1000}
-      />
-      {/* </div> */}
+      <div className="mx-auto w-full px-6 sm:px-0">
+        <Image
+          src={image}
+          alt={imageAlt ?? `Screenshot of ${name} project`}
+          className="w-full h-auto mb-6 rounded-lg lg:shadow-lg"
+          width={1000}
+          height={1000}
+        />
+        {screenshots && (
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            {screenshots.map(({ src, alt }) => (
+              <Image
+                key={src}
+                src={src}
+                alt={alt}
+                width={780}
+                height={1040}
+                className="w-full h-auto rounded-lg"
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
