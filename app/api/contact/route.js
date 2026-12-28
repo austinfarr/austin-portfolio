@@ -1,5 +1,7 @@
 import { transporter, mailOptions } from "@/config/nodemailer";
-import nodemailer from "nodemailer";
+
+const escapeHtml = (value) =>
+  value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 const CONTACT_MESSAGE_FIELDS = {
   name: "Name",
@@ -18,7 +20,7 @@ const generateEmailContent = (name, email, message) => {
 
   const htmlData = Object.entries(data).reduce(
     (str, [key, value]) =>
-      (str += `<h1 classname='text-red-500' > ${CONTACT_MESSAGE_FIELDS[key]} </h1> <p>${value}</p> `),
+      (str += `<h1>${CONTACT_MESSAGE_FIELDS[key]}</h1> <p>${escapeHtml(value)}</p> `),
     ""
   );
 
@@ -163,13 +165,23 @@ const generateEmailContent = (name, email, message) => {
 };
 
 export const POST = async (request) => {
-  const { name, email, message } = await request.json();
-  console.log("name", name);
-  console.log("email", email);
-  console.log("message", message);
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return Response.json("Invalid submission", { status: 400 });
+  }
 
-  if (!name || !email || !message) {
-    return Response.json("Missing fields", { status: 400 });
+  // The form always sends an empty website. Silently discard automated posts.
+  if (data.website !== "") {
+    return Response.json("Email successful!");
+  }
+
+  const { name, email, message } = data;
+  if (
+    typeof name !== "string" || !name.trim() || name.length > 120 ||
+    typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(email) ||
+    typeof message !== "string" || !message.trim() || message.length > 10000
+  ) {
+    return Response.json("Invalid fields", { status: 400 });
   }
 
   try {
@@ -179,11 +191,8 @@ export const POST = async (request) => {
       subject: "New message from Personal website",
     });
 
-    // return Response.json("Email failed!", { status: 500 });
-
     return Response.json("Email successful!", { status: 200 });
-  } catch (error) {
-    console.log("error", error);
+  } catch {
     return Response.json("Email failed!", { status: 500 });
   }
 };
