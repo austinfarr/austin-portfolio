@@ -21,7 +21,7 @@ const ContactForm = () => {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const { values, isLoading, error } = formData;
+  const { isLoading, error } = formData;
 
   const { toast } = useToast();
 
@@ -48,6 +48,7 @@ const ContactForm = () => {
         name,
         email,
         message,
+        website: event.currentTarget.elements.website.value,
       });
 
       await sendContactForm(body);
@@ -70,6 +71,10 @@ const ContactForm = () => {
 
   return (
     <form className="flex flex-col gap-y-2" onSubmit={handleSubmit}>
+      <label className="sr-only" aria-hidden="true">
+        Leave this field blank
+        <input type="text" name="website" autoComplete="off" tabIndex={-1} />
+      </label>
       {error && <p className="text-red-500">{error}</p>}
       {isSubmitted && (
         <p className="text-green-500">
@@ -82,6 +87,8 @@ const ContactForm = () => {
           id="name"
           placeholder="Name"
           name="name"
+          required
+          maxLength={120}
           value={formData.values.name}
           onChange={handleChange}
         />
@@ -93,6 +100,8 @@ const ContactForm = () => {
           id="email"
           placeholder="Email"
           name="email"
+          required
+          maxLength={254}
           value={formData.values.email}
           onChange={handleChange}
         />
@@ -102,6 +111,8 @@ const ContactForm = () => {
         <Textarea
           placeholder="Type your message here..."
           name="message"
+          required
+          maxLength={10000}
           value={formData.values.message}
           onChange={handleChange}
         />

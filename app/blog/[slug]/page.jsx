@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { sanityClient, urlFor } from "@/lib/sanity";
 import { format } from "date-fns";
 import { ArrowLeft } from "lucide-react";
-import { PortableText } from "next-sanity";
+import { PortableText } from "@portabletext/react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ export const revalidate = 30;
 
 async function getBlogData(slug) {
   const query = `
-  * [_type == "blog" && slug.current == '${slug}' ] {
+  * [_type == "blog" && slug.current == $slug ] {
   "currentSlug": slug.current,
     title,
     content,

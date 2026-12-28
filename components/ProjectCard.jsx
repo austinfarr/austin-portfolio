@@ -1,31 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Card, CardHeader } from "./ui/card";
+import { Card } from "./ui/card";
 
 const ProjectCard = ({ project }) => {
   return (
     <Link passHref href={`/projects/${project.id}`}>
-      <Card className="group relative dark:border-white/30 cursor-pointer h-full flex flex-col">
-        <CardHeader className="p-0">
-          <div
-            className="relative w-full h-[300px] flex items-center justify-center bg-tertiary 
-        dark:bg-secondary/40 xl:bg-[110%] xl:bg-no-repeat xl:overflow-hidden  "
-          >
-            <div className="rounded-full">
-              <Image
-                src={project.image}
-                fill
-                alt={project.name}
-                style={{
-                  objectFit: "contain",
-                  paddingTop: "32px",
-                }}
-              />
-            </div>
-          </div>
-        </CardHeader>
+      <Card className="group relative overflow-hidden dark:border-white/30 cursor-pointer h-full flex flex-col">
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? project.name}
+          width={project.imageWidth}
+          height={project.imageHeight}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="w-full h-auto md:aspect-video md:object-cover md:object-top"
+        />
         <div className="px-8 py-6">
           <h4 className="h4 mb-1">{project.name}</h4>
           <p className="text-muted-foreground text-md">
